@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -21,12 +21,10 @@ jobs:
           crystal: 1.19.1
 
       - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libharfbuzz-dev
+        run: brew install harfbuzz
 
       - name: Install shards
         run: shards install
 
       - name: Run specs
-        run: crystal spec
+        run: CRYSTAL_PATH="src:$(crystal env CRYSTAL_PATH)" crystal spec
