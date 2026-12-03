@@ -58,7 +58,7 @@ jobs:
           "$vcpkg_root/vcpkg" install "harfbuzz[core]" --triplet x64-windows
           installed="$vcpkg_root/installed/x64-windows"
           echo "CRYSTAL_LIBRARY_PATH=$(crystal env CRYSTAL_LIBRARY_PATH);$(cygpath -w "$installed/lib")" >> "$GITHUB_ENV"
-          echo "$installed/bin" >> "$GITHUB_PATH"
+          cygpath -w "$installed/bin" >> "$GITHUB_PATH"
 
       - name: Install shards
         run: shards install
