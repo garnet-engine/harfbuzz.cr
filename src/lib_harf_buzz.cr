@@ -1,4 +1,10 @@
-@[Link("harfbuzz", pkg_config: "harfbuzz")]
+# Windows has no pkg-config; vcpkg's x64-windows import library is found on
+# CRYSTAL_LIBRARY_PATH instead (see the README).
+{% if flag?(:win32) %}
+  @[Link("harfbuzz")]
+{% else %}
+  @[Link("harfbuzz", pkg_config: "harfbuzz")]
+{% end %}
 lib LibHarfBuzz
   alias Handle = Void*
   alias Destroy = Void* ->

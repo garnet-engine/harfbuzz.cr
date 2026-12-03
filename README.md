@@ -8,7 +8,9 @@ glyphs = font.shape("office", language: "en", features: ["kern=1"])
 outline = font.outline(glyphs.first.id)
 ```
 
-Install HarfBuzz **14 or newer** and `pkg-config` using the target's dependency tooling. The shard uses HarfBuzz's pkg-config metadata for linking. It was tested with HarfBuzz 14.3.1 on macOS arm64. Other operating systems and mobile packaging are not yet verified.
+Install HarfBuzz **14 or newer** and `pkg-config` using the target's dependency tooling. The shard uses HarfBuzz's pkg-config metadata for linking. It was tested with HarfBuzz 14.3.1 on macOS arm64 and is tested in CI on Linux and Windows x64. Mobile packaging is not yet verified.
+
+On Windows, install HarfBuzz with [vcpkg](https://vcpkg.io) (`vcpkg install "harfbuzz[core]" --triplet x64-windows`; the FreeType feature is not needed), add `<vcpkg>\installed\x64-windows\lib` to `CRYSTAL_LIBRARY_PATH` and `<vcpkg>\installed\x64-windows\bin` to `PATH`. `harfbuzz.dll` must sit beside the executable at run time; `garnet build` copies it from `PATH`.
 
 `Font.new(io, face_index: 0)` reads at most 64 MiB and copies font bytes into native ownership; it does not close the caller's IO. The immutable native font retains its face and font tables, and its finalizer releases that reference. This CPU font data is needed for subsequent shaping and outline extraction. No extra Crystal copy is retained. `to_unsafe` lends the native handle while the wrapper is alive; callers must not destroy or mutate it. Outline callbacks retain a native font reference throughout their execution, including Crystal GC activity.
 
